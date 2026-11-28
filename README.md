@@ -1,6 +1,6 @@
 # TESTP25 TRUNK FASE 1
 
-Private testing snapshot for OpenDMR P25 Phase I receive-only trunk following. It is based on OpenDMR `v0.10.1` and
+Testing snapshot for OpenDMR P25 Phase I receive-only trunk following. It is based on OpenDMR `v0.10.1` and
 is not an official OpenDMR release.
 
 Installation and test walkthroughs: [Español](TUTORIAL-PRUEBA-P25.es.md) · [Русский](TUTORIAL-PRUEBA-P25.ru.md) ·

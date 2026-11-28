@@ -1,6 +1,6 @@
 # Tutorial de instalación y prueba: TESTP25 TRUNK FASE 1
 
-Esta guía es para testers del repositorio privado [TESTP25 TRUNK FASE 1](https://github.com/mvisions/testp25-trunk-fase-1).
+Esta guía es para testers del repositorio público [TESTP25 TRUNK FASE 1](https://github.com/mvisions/testp25-trunk-fase-1-public).
 Es una compilación experimental basada en OpenDMR `v0.10.1`, no una versión oficial.
 
 ## Alcance y límites
@@ -23,12 +23,12 @@ Es una compilación experimental basada en OpenDMR `v0.10.1`, no una versión of
 - Frecuencia en MHz del canal de control y NAC exacto, en hexadecimal, proporcionados por el operador de un sistema de
   prueba autorizado.
 
-El repositorio es privado: cada tester necesita acceso en GitHub antes de clonarlo.
+El repositorio público puede clonarse directamente.
 
 ## 1. Obtener el repositorio
 
 ```sh
-git clone https://github.com/mvisions/testp25-trunk-fase-1.git
+git clone https://github.com/mvisions/testp25-trunk-fase-1-public.git
 cd testp25-trunk-fase-1
 ```
 

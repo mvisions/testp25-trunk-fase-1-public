@@ -1,6 +1,6 @@
 # 安装与测试教程：TESTP25 TRUNK FASE 1
 
-本教程供私有仓库 [TESTP25 TRUNK FASE 1](https://github.com/mvisions/testp25-trunk-fase-1) 的测试者使用。这是基于
+本教程供公开仓库 [TESTP25 TRUNK FASE 1](https://github.com/mvisions/testp25-trunk-fase-1-public) 的测试者使用。这是基于
 OpenDMR `v0.10.1` 的实验版本，不是官方发布版。
 
 ## 功能范围与限制
@@ -20,12 +20,12 @@ OpenDMR `v0.10.1` 的实验版本，不是官方发布版。
 - 备份这台电台的两颗 SPI Flash：`program` 和 `data`。备份只适用于对应的电台；码表（codeplug）需要另外保存。
 - 获准测试的 P25 Phase I 系统提供的控制信道准确频率（MHz）和 NAC（十六进制）。
 
-仓库为私有仓库；测试者必须先获得 GitHub 访问权限才能克隆。
+公开仓库可直接克隆，无需邀请。
 
 ## 1. 获取仓库
 
 ```sh
-git clone https://github.com/mvisions/testp25-trunk-fase-1.git
+git clone https://github.com/mvisions/testp25-trunk-fase-1-public.git
 cd testp25-trunk-fase-1
 ```
 
