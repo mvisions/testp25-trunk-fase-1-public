@@ -3,6 +3,9 @@
 Private testing snapshot for OpenDMR P25 Phase I receive-only trunk following. It is based on OpenDMR `v0.10.1` and
 is not an official OpenDMR release.
 
+Installation and test walkthroughs: [Español](TUTORIAL-PRUEBA-P25.es.md) · [Русский](TUTORIAL-PRUEBA-P25.ru.md) ·
+[简体中文](TUTORIAL-PRUEBA-P25.zh.md).
+
 ## Contents
 
 - `firmware/`: firmware source, including the P25 TSBK decoder and trunk-follow logic. P25 and vocoder sources are
@@ -42,6 +45,7 @@ node cps/tools/web/tests/test-p25-control-channel.mjs
 
 ## Test safety
 
-This is experimental firmware, not a release. It has not been validated on a live P25 system or flashed to a radio.
-Back up both SPI flashes before any radio testing and use only frequencies and systems you are authorized to monitor.
-The source projects' non-commercial license restrictions continue to apply.
+This is experimental firmware, not a release. A CPS Flasher update completed successfully on one DM-32UV, but P25
+trunk following has not been validated on a live P25 system. Back up both SPI flashes before any radio testing and use
+only frequencies and systems you are authorized to monitor. The source projects' non-commercial license restrictions
+continue to apply.
