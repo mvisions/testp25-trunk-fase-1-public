@@ -22,6 +22,9 @@ OpenDMR `v0.10.1` 的实验版本，不是官方发布版。
 
 公开仓库可直接克隆，无需邀请。
 
+如果只想安装和测试，请下载[预编译测试包](https://github.com/mvisions/testp25-trunk-fase-1-public/releases/tag/test-2026-11-28)，
+解压后直接从第 3 步开始；无需安装工具链或自行编译固件。
+
 ## 1. 获取仓库
 
 ```sh
@@ -59,7 +62,8 @@ cp cps/opendmr-cps.html paquete-prueba/opendmr-cps.html
 
 ## 3. 写入前备份电台
 
-1. 在 Chrome 或 Edge 中打开 `cps/opendmr-cps.html`。
+1. 在 Chrome 或 Edge 中打开下载包里的 `opendmr-cps.html`；如果你克隆了仓库，则打开
+   `cps/opendmr-cps.html`。
 2. 打开电台并连接写频线，点击 **连接**，选择写频线对应的串口。
 3. 点击 **读取电台**，再点击 **保存文件**，单独保存 codeplug。
 4. 打开 **Flasher → 备份与恢复**，备份这台电台的 `program` 和 `data` 存储器，并等待 CPS 完成校验。
@@ -72,7 +76,8 @@ cp cps/opendmr-cps.html paquete-prueba/opendmr-cps.html
 
 1. 保持电台开机并运行 OpenDMR，写频线保持连接。关闭其他占用串口的程序。
 2. 在 CPS 中点击 **连接**，选择写频线对应的串口。
-3. 打开 **Flasher**，选择 **更新 OpenDMR**，点击 **更改…** 并选择 `paquete-prueba` 文件夹。
+3. 打开 **Flasher**，选择 **更新 OpenDMR**，点击 **更改…** 并选择 `paquete-prueba` 或从 release 解压出的
+   `Actualizar DM-32` 文件夹。
 4. 确认 CPS 找到 `opendmr.bin`，然后启动更新。
 5. 不要关闭电台或拔掉写频线。等待进度达到 `100 %`、日志显示 **固件已更新**，并等待电台重启。
 6. 在电台的 **固件信息** 菜单确认 OpenDMR 已启动，并记录显示的 commit/编译日期。若失败，保存 CPS Flasher

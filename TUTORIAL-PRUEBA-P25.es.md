@@ -25,6 +25,9 @@ Es una compilación experimental basada en OpenDMR `v0.10.1`, no una versión of
 
 El repositorio público puede clonarse directamente.
 
+Si solo vas a instalar y probar, descarga el [paquete precompilado](https://github.com/mvisions/testp25-trunk-fase-1-public/releases/tag/test-2026-11-28),
+descomprímelo y continúa en el paso 3. No necesitas instalar el toolchain ni compilar el firmware.
+
 ## 1. Obtener el repositorio
 
 ```sh
@@ -64,7 +67,8 @@ que ya ejecuta OpenDMR, el archivo que se usa es `opendmr.bin`.
 
 ## 3. Respaldar la radio antes de escribir
 
-1. Abre `cps/opendmr-cps.html` en Chrome o Edge.
+1. Abre `opendmr-cps.html` del paquete descargado en Chrome o Edge; si clonaste el repositorio, abre
+   `cps/opendmr-cps.html`.
 2. Enciende la radio, conecta el cable, pulsa **Conectar** y elige el puerto serie del cable.
 3. Pulsa **Leer de la radio** y luego **Guardar archivo** para respaldar el codeplug. Guarda el archivo en un lugar
    seguro; no lo confundas con las copias SPI.
@@ -80,7 +84,8 @@ las instrucciones que muestra la CPS, después de realizar y comprobar las copia
 1. Mantén la radio encendida en OpenDMR y conectada por el cable. Cierra cualquier otra aplicación que esté usando el
    puerto serie.
 2. En la CPS, pulsa **Conectar** y selecciona el puerto del cable.
-3. Abre **Flasher**, selecciona **Actualizar OpenDMR** y, con **Cambiar…**, elige la carpeta `paquete-prueba`.
+3. Abre **Flasher**, selecciona **Actualizar OpenDMR** y, con **Cambiar…**, elige `paquete-prueba` o la carpeta
+   `Actualizar DM-32` extraída del release.
 4. Comprueba que la CPS encuentra `opendmr.bin` y pulsa el botón de actualización.
 5. No apagues la radio ni desconectes el cable. Espera al `100 %`, al mensaje **Firmware actualizado** y al reinicio.
 6. En el menú **Info Firmware** del walkie, comprueba que arranca OpenDMR y anota el commit/fecha de compilación que

@@ -6,6 +6,8 @@ is not an official OpenDMR release.
 Installation and test walkthroughs: [Español](TUTORIAL-PRUEBA-P25.es.md) · [Русский](TUTORIAL-PRUEBA-P25.ru.md) ·
 [简体中文](TUTORIAL-PRUEBA-P25.zh.md).
 
+Prebuilt experimental update kit: [test-2026-11-28 release](https://github.com/mvisions/testp25-trunk-fase-1-public/releases/tag/test-2026-11-28).
+
 ## Contents
 
 - `firmware/`: firmware source, including the P25 TSBK decoder and trunk-follow logic. P25 and vocoder sources are
