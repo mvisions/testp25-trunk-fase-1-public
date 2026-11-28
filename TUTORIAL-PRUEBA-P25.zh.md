@@ -96,6 +96,8 @@ cp cps/opendmr-cps.html paquete-prueba/opendmr-cps.html
    - **Rx Only：** 启用
 3. 将频道加入一个区域并在电台上选择它。
 4. 检查修改内容，然后通过 CPS 将 codeplug 写入电台。
+5. 可选：若只跟踪选中的群组，请打开电台快速菜单并将 **DM Filter** 设为 `TG`。该过滤器会将 P25 grant
+   与频道中选定的 TG 比较。`TGL` 和 `Ct` 模式目前不会过滤 P25 grant；关闭过滤器时可能会跟踪其他群组。
 
 不要写入猜测的频率或 NAC。我们在公开资料中未找到西班牙马拉加的公开 P25 Phase I 测试系统；这不代表不存在
 私人或实验室系统。查询到的当地中继目录列出 FM/DMR，而没有列出 P25：[RepeaterBook](https://www.repeaterbook.com/row_repeaters/Display_SS.php?state_id=ES&band=%25&freq=%25&band6=%25&loc=%25&call=%25&status_id=%25&features=%25&system=%25&coverage=%25&use)
@@ -126,8 +128,8 @@ sh c/build.sh
 在获准使用的 P25 Phase I 测试系统上，且信号和参数正确时：
 
 1. 没有群组呼叫时，电台应停留在控制信道。
-2. 收到兼容的 grant 后，电台应切换到该呼叫的语音信道。
-3. 呼叫结束后，电台应返回控制信道。
+2. 设置 **DM Filter = TG** 后，电台只应跟踪选中 TG 的 grant；其他 TG 的 grant 不应使其离开控制信道。
+3. 收到选中 TG 的 grant 后，电台应切换到该呼叫的语音信道，并在呼叫结束后返回控制信道。
 4. 集群跟踪期间，电台不会向系统注册或发射。
 
 如果没有可用的测试系统，可以运行电脑测试并确认固件能启动，但不能宣称无线集群跟踪已验证。记录电台型号、固件

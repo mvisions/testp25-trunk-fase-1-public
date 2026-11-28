@@ -104,6 +104,9 @@ aparece **Firmware actualizado**; comprueba primero que la radio haya reiniciado
    - **Rx Only:** activado
 3. Añade el canal a una zona y selecciónalo en la radio.
 4. Revisa los cambios y escribe el codeplug en la radio desde la CPS.
+5. Opcional: para seguir solo el grupo seleccionado, abre el menú rápido de la radio y pon **DM Filter** en `TG`.
+   El filtro compara las concesiones P25 con el TG seleccionado en el canal. Los modos `TGL` y `Ct` aún no filtran
+   concesiones P25; con el filtro desactivado pueden seguirse otros grupos.
 
 No escribas un canal con una frecuencia o NAC inventados. En la búsqueda pública realizada para Málaga, España, no
 identificamos un sistema P25 Phase I de prueba; esto no descarta sistemas privados o de laboratorio. Los directorios
@@ -135,8 +138,8 @@ sh c/build.sh
 En un sistema de prueba P25 Phase I autorizado, con señal y datos correctos:
 
 1. La radio debe permanecer en el canal de control cuando no hay una llamada de grupo activa.
-2. Al recibir un grant compatible, debe seguir el canal de voz de esa llamada.
-3. Al terminar la llamada, debe volver al canal de control.
+2. Con **DM Filter = TG**, solo debe seguir grants del TG seleccionado; ante otros TG debe permanecer en el control.
+3. Al recibir un grant del TG seleccionado, debe seguir su canal de voz y volver al control al terminar la llamada.
 4. No debe afiliarse ni transmitir como parte del seguimiento trunking.
 
 Si no hay un sistema de prueba disponible, se pueden ejecutar las pruebas de PC y confirmar que el firmware arranca,

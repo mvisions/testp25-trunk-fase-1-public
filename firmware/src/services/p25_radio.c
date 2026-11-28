@@ -46,6 +46,7 @@
 #include "hw.h"
 #include "hal.h"
 #include "dmr_compat.h"
+#include "settings.h"
 #include "modem.h"
 #include "vocoder.h"
 #include "radio.h"
@@ -271,8 +272,9 @@ static void voice(const uint8_t imbe[18])
 static bool follow_grant(const p25_group_grant *grant, uint16_t nac)
 {
     uint64_t frequency_hz;
-    if (!grant->group_id || !p25_band_plan_frequency(&band_plan, grant->channel_id, grant->channel_number,
-                                                      &frequency_hz) ||
+    if (!grant->group_id ||
+        ((settings.dmr_destination_filter == DMR_DESTINATION_FILTER_TG) && (grant->group_id != tx_tgid)) ||
+        !p25_band_plan_frequency(&band_plan, grant->channel_id, grant->channel_number, &frequency_hz) ||
         (frequency_hz / 10 > UINT32_MAX)) {
         return false;
     }

@@ -6,7 +6,7 @@ is not an official OpenDMR release.
 Installation and test walkthroughs: [Español](TUTORIAL-PRUEBA-P25.es.md) · [Русский](TUTORIAL-PRUEBA-P25.ru.md) ·
 [简体中文](TUTORIAL-PRUEBA-P25.zh.md).
 
-Prebuilt experimental update kit: [test-2026-11-28 release](https://github.com/mvisions/testp25-trunk-fase-1-public/releases/tag/test-2026-11-28).
+Prebuilt experimental update kit: [test-2026-11-28-tg-filter release](https://github.com/mvisions/testp25-trunk-fase-1-public/releases/tag/test-2026-11-28-tg-filter).
 
 ## Contents
 
@@ -18,8 +18,9 @@ Prebuilt experimental update kit: [test-2026-11-28 release](https://github.com/m
 ## Configure a test channel
 
 Create a channel in the CPS, set its mode to `P25`, enter the control-channel frequency and NAC, and enable `Rx Only`.
-The firmware follows Phase I group grants and returns to the control channel after a call. It does not affiliate or
-transmit. Phase II is not implemented.
+The firmware follows Phase I group grants and returns to the control channel after a call. To follow only the selected
+talkgroup, set `DM Filter = TG` in the radio's quick menu; the other DMR filter modes do not currently filter P25
+grants. It does not affiliate or transmit. Phase II is not implemented.
 
 ## Build
 
@@ -47,7 +48,7 @@ node cps/tools/web/tests/test-p25-control-channel.mjs
 
 ## Test safety
 
-This is experimental firmware, not a release. A CPS Flasher update completed successfully on one DM-32UV, but P25
-trunk following has not been validated on a live P25 system. Back up both SPI flashes before any radio testing and use
-only frequencies and systems you are authorized to monitor. The source projects' non-commercial license restrictions
-continue to apply.
+This is experimental firmware, not an official release. A CPS Flasher update completed successfully on one DM-32UV,
+and a tester has reported Phase I trunk following; the new selected-TG filter still needs RF testing. Back up both SPI
+flashes before any radio testing and use only frequencies and systems you are authorized to monitor. The source
+projects' non-commercial license restrictions continue to apply.

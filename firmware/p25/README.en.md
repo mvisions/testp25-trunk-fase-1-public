@@ -25,10 +25,25 @@ plan and the protocol parameters checked: [docs/plan.md](docs/plan.md) (Chinese)
 | `c/imbe/` | The IMBE vocoder (fixed-point C, decoder and encoder) |
 | `c/p25/` | The air interface: `p25_frame.c` frames in and out, `p25_fec.c` the codes |
 | `c/test/` | Tests and command line tools for the PC, built by `c/build.sh` (WinLibs MinGW-w64 GCC) |
-| `py/` | Python: the IMBE tables, comparisons with reference code, a C4FM demodulator |
+| `py/` | Python: the IMBE tables, comparisons with reference code, C4FM and experimental offline H-DQPSK demodulators |
 | `docs/plan.md` | Plan, references and their licences, protocol parameters checked |
 | `ref/` | Reference sources (mbelib, dsd): **not in git**, fetched by `fetch_refs.sh` |
 | `bin/`, `out/` | Build and test output, **not in git** |
+
+## Phase 2 offline experiment
+
+`py/p25_phase2_demod.py` is an experimental H-DQPSK front end for stereo I/Q WAV captures. It writes one canonical
+dibit per byte and reports outbound sync matches. Input must be 48 ksample/s (eight samples per symbol). Run its
+synthetic tests with:
+
+```sh
+python py/test_p25_phase2_demod.py
+```
+
+This is not a Phase 2 voice decoder: burst/ISCH parsing, MAC, FEC and AMBE+2 voice decoding are not implemented. It
+needs raw I/Q, not discriminator audio; resample and channel-filter higher-rate SDR captures to 48 ksample/s first.
+Timing recovery is currently a short-capture phase search and has not been validated against a real Phase 2 recording.
+It is an offline PC/SDR experiment only and does not add Phase 2 support to OpenDMR or the DM-32/DM-32UV.
 
 ## Licence
 
