@@ -1,0 +1,4 @@
+/firmware/src/build/
+/firmware/p25/bin/
+/cps/opendmr-cps-debug.html
+__pycache__/
